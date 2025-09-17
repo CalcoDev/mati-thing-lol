@@ -1,0 +1,17 @@
+patches:
+  - name: duplicate_rand_printf
+    target: test
+    binary: test_patched
+    match:
+      symbol: main
+    replace:
+      c: |
+        srand(time(NULL));
+        puts("Generating 10 random values:");
+        printf("Address of puts: %p\n", puts);
+        for (int i = 0; i < 10; i++) {
+          int r = rand();
+          printf("HACKED! HERE IS UR NUMBER: %d\n", r);
+          printf("This is the random num got from the c code: %d\n ", r);
+        }
+        return 0;
